@@ -1,0 +1,72 @@
+/* ─────────────────────────────────────────
+   css/trends.css  –  Trends & Predictions page
+   ───────────────────────────────────────── */
+
+/* ── Top-row colored stat cards ── */
+.trends-top-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.trend-stat-card {
+  border-radius: var(--radius-card);
+  padding: 22px;
+  color: #fff;
+}
+
+.trend-stat-card.blue   { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+.trend-stat-card.purple { background: linear-gradient(135deg, #7c3aed, #a855f7); }
+.trend-stat-card.green  { background: linear-gradient(135deg, #16a34a, #22c55e); }
+
+.trend-stat-card .ts-icon  { font-size: 16px; opacity: 0.8; margin-bottom: 8px; }
+.trend-stat-card .ts-label { font-size: 12px; opacity: 0.8; margin-bottom: 4px; }
+.trend-stat-card .ts-val   { font-size: 36px; font-weight: 700; line-height: 1; }
+.trend-stat-card .ts-sub   { font-size: 12px; opacity: 0.7; margin-top: 4px; }
+
+/* ── Chart cards ── */
+.chart-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.chart-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.chart-card p  { font-size: 12px; color: var(--text-muted); margin-bottom: 20px; }
+
+.chart-area {
+  position: relative;
+  height: 220px;
+}
+
+/* ── Chart legend ── */
+.chart-legend {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.chart-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.chart-legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+/* ── Bottom two-column row ── */
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.bottom-grid .chart-card { margin-bottom: 0; }
+
+.bottom-grid .chart-area { height: 160px; }

@@ -1,0 +1,200 @@
+/* ─────────────────────────────────────────
+   css/map.css  –  Map View page
+   ───────────────────────────────────────── */
+
+/* ── Status legend bar ── */
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.legend-label { font-size: 13px; font-weight: 600; color: var(--text-muted); margin-right: 4px; }
+
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+.legend-ring {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--blue-accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  color: var(--blue-accent);
+}
+
+/* ── Two-column layout: map + sidebar ── */
+.map-layout {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 20px;
+}
+
+/* ── Map container card ── */
+.map-container {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 20px;
+}
+
+/* ── Toolbar (floor select + zoom buttons) ── */
+.map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.map-toolbar label { font-size: 13px; font-weight: 500; color: var(--text-muted); margin-right: 8px; }
+
+.floor-select {
+  padding: 8px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  background: #fff;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.floor-select:focus { border-color: var(--navy-light); }
+
+.map-zoom { display: flex; gap: 8px; }
+
+.map-zoom button {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.map-zoom button:hover { background: var(--bg); }
+
+/* ── Floor plan canvas area ── */
+.floor-map {
+  position: relative;
+  height: 380px;
+  background: #e8eef5;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.floor-map svg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Bin markers (positioned absolutely over floor plan) ── */
+.bin-marker {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.2s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  color: white;
+}
+
+.bin-marker:hover { transform: scale(1.15); }
+
+.bin-marker.red   { background: var(--red); }
+.bin-marker.amber { background: var(--amber); }
+.bin-marker.green { background: var(--green); }
+
+/* small badge icons on markers */
+.bin-marker .star-badge,
+.bin-marker .batt-badge {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  color: white;
+}
+
+.bin-marker .star-badge { top: -4px; left: -4px; background: var(--blue-accent); border-radius: 50%; }
+.bin-marker .batt-badge { top: -4px; right: -4px; background: #64748b; border-radius: 3px; }
+
+/* ── Hover tooltip ── */
+.tooltip-popup {
+  position: absolute;
+  background: #1e3a5f;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 100;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  display: none;
+}
+
+/* ── Right sidebar panels ── */
+.map-sidebar-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detail-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  text-align: center;
+}
+
+.detail-panel .empty-icon { font-size: 40px; color: var(--border); margin-bottom: 12px; }
+.detail-panel .empty-text { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+.quick-stats-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 20px;
+}
+
+.quick-stats-panel h4 { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+
+.qs-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+.qs-row:last-child  { border-bottom: none; }
+.qs-row .qs-val     { font-weight: 600; }
+.qs-row .qs-val.red   { color: var(--red); }
+.qs-row .qs-val.amber { color: var(--amber); }
+.qs-row .qs-val.green { color: var(--green); }
